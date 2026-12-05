@@ -10,9 +10,11 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://echokushu.com/">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="peace-project.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <script src="script.js" defer></script>
+  <script src="peace-project.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -174,6 +176,128 @@
       </div>
     </section>
   </main>
+
+  <div class="peace-modal" id="peace-project-modal" hidden>
+    <div class="peace-dialog" role="dialog" aria-modal="true" aria-labelledby="peace-project-title" aria-describedby="peace-project-introduction">
+      <div class="peace-dialog-inner">
+        <button class="peace-close" type="button" aria-label="Close The Peace Project cover" data-peace-close>&times;</button>
+
+        <header class="peace-hero">
+          <div class="peace-hero-title">
+            <p class="peace-kicker">Echo Kushu</p>
+            <h2 id="peace-project-title">THE PEACE PROJECT <strong>Building Better Communities. Creating Opportunities. Sharing Prosperity.</strong></h2>
+          </div>
+          <div class="peace-hero-intro">
+            <h3>Help us build a different kind of community.</h3>
+            <div id="peace-project-introduction">
+              <p>We are developing an ambitious social enterprise project with a simple vision: to create a network of community-focused businesses, affordable shops, creative opportunities and social entrepreneurial schools.</p>
+              <p>Our aim is to bring people, businesses and communities together through a connected organisation that makes a practical difference to everyday life.</p>
+            </div>
+
+            <button class="peace-video-feature" type="button" data-peace-video-open aria-haspopup="dialog" aria-controls="peace-video-modal">
+              <span class="peace-thumb">
+                <img src="https://i.ytimg.com/vi/q9TGB20mlI4/hqdefault.jpg" alt="Introducing the Peace Project video thumbnail">
+                <span class="peace-play" aria-hidden="true"></span>
+              </span>
+              <span class="peace-video-copy">
+                <strong>Watch: Introducing the Peace Project</strong>
+                <span>Discover our vision, what we're building and how you can get involved.</span>
+              </span>
+            </button>
+          </div>
+        </header>
+
+        <div class="peace-content">
+          <div class="peace-main">
+            <section aria-labelledby="peace-building-heading">
+              <h3 id="peace-building-heading">What are we building?</h3>
+              <p>The Peace Project will bring together a number of initiatives, including:</p>
+              <ul class="peace-list-plain">
+                <li><strong>Affordable food stores:</strong> Making everyday food, household essentials and recognised brands available at more accessible prices.</li>
+                <li><strong>Affordable clothing:</strong> Developing affordable clothing shops and opportunities for sustainable and second-hand fashion.</li>
+                <li><strong>Artist platforms:</strong> Giving independent artists and creatives opportunities to exhibit, promote and sell their work.</li>
+                <li><strong>Social entrepreneurial schools:</strong> Creating platforms where people can develop business ideas, receive guidance and turn projects into reality.</li>
+                <li><strong>Business development:</strong> Supporting new and existing businesses through analysis, consultation and access to a wider network.</li>
+                <li><strong>Community partnerships:</strong> Bringing sponsors, members, businesses and individuals together to support sustainable development.</li>
+              </ul>
+              <p>We are building an interconnected network in which the businesses and projects support one another, creating opportunities and benefits for the wider community.</p>
+            </section>
+
+            <section aria-labelledby="peace-transparency-heading">
+              <h3 id="peace-transparency-heading">Transparency and accountability</h3>
+              <p>We believe that people supporting a project should be able to see what their contributions are helping to achieve.</p>
+              <p>We intend to provide:</p>
+              <ul>
+                <li>Regular monthly newsletters.</li>
+                <li>Updates on projects and developments.</li>
+                <li>Information about how funds are being allocated.</li>
+                <li>Access to financial reports and project progress information.</li>
+              </ul>
+              <p>We want to build this organisation on openness, accountability and long-term cooperation.</p>
+            </section>
+
+            <section aria-labelledby="peace-onboard-heading">
+              <h3 id="peace-onboard-heading">Are you on board?</h3>
+              <p>This is about more than opening shops. It is about creating opportunities, supporting independent businesses, making everyday essentials more affordable and building communities that can support themselves.</p>
+              <p>We are inviting individuals, businesses and organisations to become part of the journey.</p>
+            </section>
+          </div>
+
+          <aside class="peace-aside">
+            <section aria-labelledby="peace-supporter-heading">
+              <h3 id="peace-supporter-heading">Become a founding supporter</h3>
+              <p>We are currently looking for members and sponsors to help us establish the project.</p>
+              <p>Your monthly contribution will help fund the development of these initiatives. In return, you can receive access to membership benefits and services as the network grows.</p>
+
+              <h4>Our membership contribution levels:</h4>
+              <div class="peace-level">
+                <strong>&pound;1&ndash;&pound;9 per month</strong>
+                <ul><li>Membership supporter registration.</li><li>Monthly newsletter.</li><li>Updates explaining how funds are being allocated and what the project is achieving.</li></ul>
+              </div>
+              <div class="peace-level">
+                <strong>&pound;10&ndash;&pound;49 per month</strong>
+                <ul><li>Everything above.</li><li>Membership of our Affordable Food Scheme.</li><li>Access to participating food stores, product ranges and online ordering as services become available.</li></ul>
+              </div>
+              <div class="peace-level">
+                <strong>&pound;50 or more per month</strong>
+                <ul><li>Everything above.</li><li>A business analysis and consultation.</li><li>Practical guidance to help develop a new business idea, establish a business or identify opportunities to increase revenue in an existing business.</li></ul>
+              </div>
+              <p>There is no upper contribution limit. Whether you contribute &pound;1 or &pound;1 million, your support is welcome.</p>
+            </section>
+
+            <section aria-labelledby="peace-involved-heading">
+              <h3 id="peace-involved-heading">How to get involved</h3>
+              <p>Getting involved is straightforward.</p>
+              <ol class="peace-process">
+                <li>Express your interest in becoming a supporter.</li>
+                <li>We will contact you to discuss your membership and contribution.</li>
+                <li>Once agreed, we will arrange a monthly Direct Debit.</li>
+                <li>You will receive your membership information and updates.</li>
+              </ol>
+              <p>No complicated investment arrangements. Just a straightforward monthly contribution supporting the development of the project.</p>
+            </section>
+          </aside>
+        </div>
+
+        <footer class="peace-cta">
+          <h2>Together, we can build something meaningful.</h2>
+          <p><strong>SUPPORT THE PEACE PROJECT</strong><br>Get in touch today to register your interest and become a founding supporter.</p>
+          <div class="peace-actions">
+            <a class="peace-action peace-action-primary" href="contact.html?subject=Peace%20Project%20supporter">Support the Peace Project</a>
+            <a class="peace-action peace-action-secondary" href="contact.html?subject=Peace%20Project%20contact">Contact Us</a>
+          </div>
+          <button class="peace-continue" type="button" data-peace-continue>Continue to website</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <div class="peace-video-modal" id="peace-video-modal" role="dialog" aria-modal="true" aria-label="Introducing the Peace Project video" hidden>
+    <div class="peace-video-dialog">
+      <button class="peace-video-close" type="button" aria-label="Close video" data-peace-video-close>&times;</button>
+      <iframe class="peace-video-frame" id="peace-video-frame" title="Introducing the Peace Project" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container footer-grid">

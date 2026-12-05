@@ -31,6 +31,13 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   });
 });
 
+const subjectQuery = new URLSearchParams(window.location.search).get('subject');
+const enquiryCategory = document.getElementById('enquiry-category');
+if (subjectQuery && enquiryCategory) {
+  const matchingOption = Array.from(enquiryCategory.options).find(option => option.text === subjectQuery);
+  if (matchingOption) enquiryCategory.value = matchingOption.value;
+}
+
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
 
@@ -44,6 +51,13 @@ if (contactForm) {
     button.disabled = true;
     button.textContent = 'Sending…';
     status.textContent = 'Sending your enquiry…';
+    const replyTo = document.getElementById('reply-to');
+    const emailInput = contactForm.querySelector('[name="email"]');
+    const subjectInput = contactForm.querySelector('[name="_subject"]');
+    const selectedCategory = enquiryCategory && enquiryCategory.value;
+    if (replyTo && emailInput) replyTo.value = emailInput.value;
+    if (subjectInput && selectedCategory) subjectInput.value = `Echo Kushu enquiry: ${selectedCategory}`;
+
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20000);
     try {

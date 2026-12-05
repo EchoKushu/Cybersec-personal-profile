@@ -1,0 +1,497 @@
+/* Peace Project opening cover - self-contained homepage overlay */
+:root {
+  --peace-forest: #17382d;
+  --peace-deep: #0d2921;
+  --peace-sage: #829a80;
+  --peace-cream: #f4f0e5;
+  --peace-paper: #fbfaf6;
+  --peace-gold: #b09a62;
+  --peace-ink: #1c2b26;
+}
+
+body.peace-modal-open {
+  overflow: hidden;
+}
+
+.peace-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(3, 12, 9, 0.72);
+  backdrop-filter: blur(5px);
+}
+
+.peace-modal[hidden],
+.peace-video-modal[hidden] {
+  display: none;
+}
+
+.peace-dialog {
+  position: relative;
+  width: min(1180px, 100%);
+  max-height: calc(100dvh - 48px);
+  overflow: hidden;
+  border: 1px solid rgba(176, 154, 98, 0.52);
+  border-radius: 8px;
+  background: var(--peace-paper);
+  color: var(--peace-ink);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+}
+
+.peace-dialog-inner {
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.peace-close {
+  position: sticky;
+  top: 12px;
+  float: right;
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  margin: 12px 12px -56px 0;
+  border: 1px solid rgba(23, 56, 45, 0.22);
+  border-radius: 50%;
+  background: rgba(251, 250, 246, 0.96);
+  color: var(--peace-forest);
+  font-size: 1.55rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.peace-close:hover,
+.peace-close:focus-visible {
+  background: var(--peace-forest);
+  color: white;
+  outline: 3px solid rgba(176, 154, 98, 0.48);
+  outline-offset: 2px;
+}
+
+.peace-hero {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  min-height: 240px;
+  background: var(--peace-forest);
+  color: white;
+}
+
+.peace-hero-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 52px 48px;
+  border-right: 1px solid rgba(244, 240, 229, 0.14);
+}
+
+.peace-kicker,
+.peace-hero h2,
+.peace-hero p,
+.peace-hero h2 strong,
+.peace-content h3,
+.peace-content h4,
+.peace-content p,
+.peace-content li,
+.peace-cta h2,
+.peace-cta p {
+  color: inherit;
+}
+
+.peace-kicker {
+  margin: 0 0 12px;
+  color: #d8decf;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.peace-hero h2 {
+  margin: 0;
+  max-width: 12ch;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.35rem, 5vw, 4.4rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: 0;
+}
+
+.peace-hero h2 strong {
+  display: block;
+  color: #d6c69a;
+  font-size: 0.42em;
+  line-height: 1.3;
+  margin-top: 18px;
+}
+
+.peace-hero-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 52px 64px;
+}
+
+.peace-hero-intro h3 {
+  margin: 0 0 14px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 3vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: 0;
+}
+
+.peace-hero-intro p {
+  max-width: 68ch;
+  margin: 0 0 12px;
+  color: #e7eadf;
+  line-height: 1.75;
+}
+
+.peace-video-feature {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  min-height: 112px;
+  margin-top: 18px;
+  padding: 10px 18px 10px 10px;
+  border: 1px solid rgba(244, 240, 229, 0.22);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  color: white;
+  text-align: left;
+  cursor: pointer;
+}
+
+.peace-video-feature:hover,
+.peace-video-feature:focus-visible {
+  border-color: #d6c69a;
+  background: rgba(255, 255, 255, 0.08);
+  outline: 3px solid rgba(176, 154, 98, 0.42);
+  outline-offset: 2px;
+}
+
+.peace-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #091a15;
+}
+
+.peace-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.peace-play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 48px;
+  height: 34px;
+  transform: translate(-50%, -50%);
+  border-radius: 8px;
+  background: rgba(190, 34, 34, 0.92);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+}
+
+.peace-play::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 9px;
+  border-left: 13px solid white;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+}
+
+.peace-video-copy strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+}
+
+.peace-video-copy span {
+  display: block;
+  color: #dce3d7;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.peace-content {
+  display: grid;
+  grid-template-columns: 1fr 0.72fr;
+  gap: 0;
+  background: var(--peace-paper);
+}
+
+.peace-main {
+  min-width: 0;
+  padding: 52px 56px 48px;
+}
+
+.peace-aside {
+  min-width: 0;
+  padding: 52px 44px 48px;
+  border-left: 1px solid #dcd7c8;
+  background: var(--peace-cream);
+}
+
+.peace-content h3 {
+  margin: 0 0 18px;
+  color: var(--peace-forest);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.55rem, 2.5vw, 2.2rem);
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+.peace-content h4 {
+  margin: 30px 0 10px;
+  color: var(--peace-forest);
+  font-size: 1.05rem;
+}
+
+.peace-content p,
+.peace-content li {
+  color: #3e4d47;
+  line-height: 1.68;
+}
+
+.peace-content p {
+  margin: 0 0 14px;
+}
+
+.peace-content ul,
+.peace-content ol {
+  margin: 10px 0 20px;
+  padding-left: 20px;
+}
+
+.peace-content li {
+  margin: 9px 0;
+  padding-left: 4px;
+}
+
+.peace-list-plain {
+  list-style: none;
+  padding: 0;
+}
+
+.peace-list-plain li {
+  padding: 12px 0 12px 22px;
+  border-top: 1px solid #ddd8c9;
+  position: relative;
+}
+
+.peace-list-plain li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--peace-gold);
+}
+
+.peace-level {
+  padding: 18px 0;
+  border-top: 1px solid #cdc7b6;
+}
+
+.peace-level:first-of-type {
+  margin-top: 10px;
+}
+
+.peace-level strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--peace-forest);
+}
+
+.peace-level ul {
+  margin: 0;
+}
+
+.peace-process {
+  counter-reset: peace-step;
+  list-style: none;
+  padding: 0;
+}
+
+.peace-process li {
+  position: relative;
+  min-height: 48px;
+  padding: 2px 0 10px 48px;
+  counter-increment: peace-step;
+}
+
+.peace-process li::before {
+  content: counter(peace-step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--peace-gold);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.peace-cta {
+  padding: 38px 56px 32px;
+  border-top: 1px solid #dcd7c8;
+  background: #17382d;
+  color: white;
+  text-align: center;
+}
+
+.peace-cta h2 {
+  margin: 0 0 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  letter-spacing: 0;
+}
+
+.peace-cta p {
+  margin: 0 0 22px;
+  color: #dde5dc;
+}
+
+.peace-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.peace-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 1px solid #d6c69a;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.peace-action-primary {
+  background: #d6c69a;
+  color: #17382d;
+}
+
+.peace-action-secondary {
+  background: transparent;
+  color: white;
+}
+
+.peace-action:hover,
+.peace-action:focus-visible {
+  filter: brightness(1.08);
+  outline: 3px solid rgba(214, 198, 154, 0.38);
+  outline-offset: 3px;
+}
+
+.peace-continue {
+  display: block;
+  margin: 20px auto 0;
+  border: 0;
+  background: transparent;
+  color: #e1e7de;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.peace-video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 3100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(3, 12, 9, 0.88);
+}
+
+.peace-video-dialog {
+  position: relative;
+  width: min(960px, 100%);
+  border-radius: 6px;
+  background: #08110e;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+}
+
+.peace-video-close {
+  position: absolute;
+  right: -12px;
+  top: -12px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: #17382d;
+  color: white;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.peace-video-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  display: block;
+  border-radius: 6px;
+}
+
+@media (max-width: 820px) {
+  .peace-modal { padding: 12px; }
+  .peace-dialog,
+  .peace-dialog-inner { max-height: calc(100dvh - 24px); }
+  .peace-hero { grid-template-columns: 1fr; }
+  .peace-hero-title { min-height: 150px; padding: 38px 28px 28px; border-right: 0; border-bottom: 1px solid rgba(244, 240, 229, 0.14); }
+  .peace-hero h2 { max-width: none; font-size: clamp(2.4rem, 12vw, 3.5rem); }
+  .peace-hero-intro { padding: 32px 28px 28px; }
+  .peace-content { grid-template-columns: 1fr; }
+  .peace-aside { border-left: 0; border-top: 1px solid #dcd7c8; }
+  .peace-main,
+  .peace-aside { padding: 38px 28px; }
+  .peace-cta { padding: 34px 28px 28px; }
+}
+
+@media (max-width: 520px) {
+  .peace-modal { padding: 0; }
+  .peace-dialog { width: 100%; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; }
+  .peace-dialog-inner { height: 100dvh; max-height: 100dvh; }
+  .peace-close { position: fixed; top: 8px; right: 8px; margin: 0; }
+  .peace-hero-title { padding: 54px 20px 24px; }
+  .peace-hero-intro { padding: 28px 20px 24px; }
+  .peace-video-feature { grid-template-columns: 118px 1fr; gap: 12px; min-height: 92px; }
+  .peace-video-copy span { font-size: 0.76rem; }
+  .peace-main,
+  .peace-aside { padding: 34px 20px; }
+  .peace-cta { padding: 32px 20px 24px; }
+  .peace-actions { display: grid; grid-template-columns: 1fr; }
+  .peace-action { width: 100%; }
+  .peace-video-modal { padding: 12px; }
+  .peace-video-close { right: 4px; top: -52px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peace-modal,
+  .peace-video-modal,
+  .peace-action,
+  .peace-close {
+    scroll-behavior: auto;
+  }
+}

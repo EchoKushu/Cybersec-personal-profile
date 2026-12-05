@@ -19,13 +19,16 @@
   <section class="page-hero"><div class="container page-hero-grid"><div><p class="eyebrow">Contact Echo Kushu</p><h1>Start a conversation.</h1></div><p>Tell us about technology, cybersecurity, organisational development, commercial partnerships or sustainable events.</p></div></section>
   <section class="section"><div class="container contact-layout">
     <aside><p class="eyebrow">Get in touch</p><h2>How can we help?</h2><div class="contact-details"><a href="mailto:info@echokushu.com">info@echokushu.com</a><a href="tel:+447873969610">+44 7873 969610</a><span>London, United Kingdom</span></div></aside>
-    <form id="enquiry-form" class="enquiry-form" action="https://formspree.io/f/mzzaornv" method="POST">
+    <form id="enquiry-form" class="enquiry-form" action="https://formsubmit.co/ajax/info@echokushu.com" method="POST">
       <div class="form-group"><label for="name">Name *</label><input id="name" name="name" autocomplete="name" required></div>
       <div class="form-group"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
       <div class="form-group"><label for="organisation">Organisation</label><input id="organisation" name="organisation" autocomplete="organization"></div>
       <div class="form-group"><label for="phone">Telephone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
-      <div class="form-group full"><label for="enquiry-category">Enquiry category *</label><select id="enquiry-category" name="enquiry_category" required><option value="">Select a category</option><option>Website design and development</option><option>Cybersecurity</option><option>Business analysis</option><option>Organisational development</option><option>Business development</option><option>Commercial partnerships</option><option>Sustainable Futures Expo</option><option>Exhibitor enquiries</option><option>Sponsorship enquiries</option><option>General enquiry</option></select></div>
+      <div class="form-group full"><label for="enquiry-category">Enquiry category *</label><select id="enquiry-category" name="enquiry_category" required><option value="">Select a category</option><option>Website design and development</option><option>Cybersecurity</option><option>Business analysis</option><option>Organisational development</option><option>Business development</option><option>Commercial partnerships</option><option>Peace Project supporter</option><option>Peace Project contact</option><option>Sustainable Futures Expo</option><option>Exhibitor enquiries</option><option>Sponsorship enquiries</option><option>General enquiry</option></select></div>
       <div class="form-group full"><label for="message">Message *</label><textarea id="message" name="message" required></textarea></div>
+      <input type="hidden" name="_replyto" id="reply-to">
+      <input type="hidden" name="_subject" value="Echo Kushu website enquiry">
+      <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
       <div class="form-actions"><button type="submit" class="btn btn-primary">Send enquiry</button><p id="enquiry-status" role="status" aria-live="polite"></p></div>
     </form>
